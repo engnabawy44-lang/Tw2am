@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2878d0"><meta name="description" content="توأم - صاحبك اللي بيفهمك">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>توأم | Tw2am</title>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="brand-mark">تـ</span><div><strong>توأم <small>Tw2am</small></strong><span>صاحبك اللي بيفهمك</span></div></div><button id="resetBtn" class="text-btn" aria-label="إعادة البداية">البداية</button></header>
+<main>
+<section id="welcome" class="screen active">
+  <div class="hero"><div class="spark">✦</div><div class="logo-face">🤝</div><h1>أهلاً بيك في <em>توأم</em></h1><p>صاحبك الذكي اللي هيتعلم معاك خطوة بخطوة</p></div>
+  <h2>اختار صاحبك</h2><p class="muted">اختار الشخصية اللي ترتاح لها. تقدر تغيّرها في أي وقت.</p>
+  <div class="characters">
+    <button class="character" data-character="الولد"><span class="avatar boy">👦🏻</span><b>الولد</b><small>صديقك المرح</small></button>
+    <button class="character" data-character="البنت"><span class="avatar girl">👧🏻</span><b>البنت</b><small>صديقتك اللطيفة</small></button>
+    <button class="character" data-character="القطة"><span class="avatar cat">🐱</span><b>القطة</b><small>صديقتك الفضولية</small></button>
+    <button class="character" data-character="الروبوت"><span class="avatar robot">🤖</span><b>الروبوت</b><small>صديقك الذكي</small></button>
+  </div>
+  <button id="continueBtn" class="primary" disabled>نكمل</button>
+</section>
+<section id="nameScreen" class="screen">
+  <button class="back" data-back="welcome">← رجوع</button><div class="center-icon" id="chosenAvatar">👦🏻</div>
+  <h1>تحب تسمي صاحبك إيه؟</h1><p class="muted">اختار له اسم يعجبك، وتقدر تغيّره بعدين.</p>
+  <label class="field-label" for="friendName">اسم صاحبك</label><input id="friendName" maxlength="18" placeholder="اكتب الاسم هنا" autocomplete="off">
+  <button id="saveName" class="primary">احفظ الاسم</button>
+</section>
+<section id="home" class="screen">
+  <div class="hello-card"><div><span class="eyebrow">صاحبك مستنيك</span><h1>أهلاً يا بطل! 👋</h1><p>أنا <b id="friendNameLabel">توأم</b>، يلا نتعلم حاجة جديدة.</p></div><div class="hello-avatar" id="homeAvatar">🤖</div></div>
+  <h2>تحب نبدأ بإيه؟</h2>
+  <button class="choice-card" id="lessonChoice"><span class="choice-icon">📚</span><span><b>أذاكر درس عندي</b><small>ارفع صورة أو ملف PDF للدرس</small></span><span class="chevron">‹</span></button>
+  <button class="choice-card" id="newChoice"><span class="choice-icon">✨</span><span><b>أتعلم حاجة جديدة</b><small>نبدأ القراءة أو الكتابة مع بعض</small></span><span class="chevron">‹</span></button>
+  <div class="home-tools"><button id="changeCharacter" class="soft">🎭 تغيير الشخصية</button><button id="renameFriend" class="soft">✏️ تغيير الاسم</button></div>
+</section>
+<section id="learn" class="screen">
+  <button class="back" data-back="home">← رجوع</button><div class="lesson-head"><div class="lesson-avatar" id="learnAvatar">🤖</div><div><span class="eyebrow">يلا نتعلم سوا</span><h1 id="learnTitle">نبدأ بإيه؟</h1></div></div>
+  <div class="subject-grid"><button class="subject" data-subject="القراءة"><span>📖</span><b>القراءة</b><small>حروف وكلمات</small></button><button class="subject" data-subject="الكتابة"><span>✍️</span><b>الكتابة</b><small>نتدرب ونكتب</small></button></div>
+  <div id="uploadPanel" class="upload-panel hidden"><h3>ارفع الدرس</h3><p class="muted">اختار صورة أو PDF من جهازك. في النسخة التجريبية بنعرض الملف المختار فقط.</p><label class="upload-btn">📎 اختيار صورة أو PDF<input id="lessonFile" type="file" accept="image/*,.pdf,application/pdf"></label><p id="fileName" class="muted"></p></div>
+  <div id="practicePanel" class="practice-panel hidden"><div class="bubble">جميل! 🌟 هنبدأ مع بعض في <b id="subjectName"></b>.</div><h3 id="taskTitle">تدريب</h3><p id="taskPrompt" class="task-prompt">اختار تدريبك</p><div id="readingOptions" class="reading-options hidden"><button data-answer="باب">🚪 باب</button><button data-answer="قلم">✏️ قلم</button><button data-answer="سمكة">🐟 سمكة</button></div><input id="answer" class="hidden" placeholder="اكتب إجابتك..."><button id="sendAnswer" class="primary hidden">إرسال الإجابة</button><p id="feedback" class="feedback" aria-live="polite"></p>
+    <div class="voice-panel"><div class="voice-title"><b>🎙️ نتكلم سوا</b><small id="voiceStatus" aria-live="polite">اضغط على الميكروفون واتكلم</small></div><div class="voice-actions"><button id="micBtn" class="mic-btn" type="button">🎤 ابدأ الكلام</button><button id="speakBtn" class="speak-btn" type="button">🔊 اسمعني</button></div><p class="voice-note">الصوت التجريبي يعتمد على دعم متصفح الموبايل، وقد يحتاج السماح باستخدام الميكروفون.</p></div>
+  </div>
+</section>
+</main>
+<footer>نسخة تجريبية أولية من <b>Tw2am</b></footer>
+<script src="app.js"></script>
+</body></html>
